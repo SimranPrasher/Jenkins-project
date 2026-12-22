@@ -1,7 +1,7 @@
 from http.server import BaseHTTPRequestHandler, HTTPServer
 
 def message():
-    return "Hello from Jenkins! Version 1"
+    return "Hello from Jenkins! Version 2"
 
 class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
