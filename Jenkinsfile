@@ -1,19 +1,12 @@
 pipeline {
     agent any
+    environment {
+        PATH = "/usr/local/bin:/opt/homebrew/bin:${env.HOME}/.docker/bin:${env.PATH}"
+    }
     stages {
-        stage('Build') {
+        stage('Check Docker') {
             steps {
-                echo 'Building the app'
-            }
-        }
-        stage('Test') {
-            steps {
-                sh 'echo "Running tests"'
-            }
-        }
-        stage('Deploy') {
-            steps {
-                echo 'Deploying the app'
+                sh 'docker version'
             }
         }
     }
