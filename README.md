@@ -20,3 +20,6 @@ Then open http://localhost:5050.
 ## Problem I solved
 Jenkins failed with "not in a git directory" after the container user changed.
 I fixed it by configuring Git's safe.directory setting.
+
+
+##SCREESHOTS
