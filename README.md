@@ -39,3 +39,8 @@ Runs 3 replicas on a local kind cluster, with a readiness probe.
     kubectl port-forward deployment/myapp 5051:8000
 
 Tested: scaling, self-healing, rolling update, rollback and a failing release.
+
+
+**Flow:** GitHub → Jenkins (Poll SCM) → Docker build → unit test → deploy to Docker and Kubernetes
+
+4. **Deploy to Kubernetes:** loads the image into kind, applies the YAML and rolls back if the rollout fails
