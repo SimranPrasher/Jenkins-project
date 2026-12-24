@@ -44,3 +44,11 @@ Tested: scaling, self-healing, rolling update, rollback and a failing release.
 **Flow:** GitHub → Jenkins (Poll SCM) → Docker build → unit test → deploy to Docker and Kubernetes
 
 4. **Deploy to Kubernetes:** loads the image into kind, applies the YAML and rolls back if the rollout fails
+
+
+Successful build with Kubernetes deployment
+![Successful Jenkins build](k8s-build.png)
+
+
+
+
