@@ -28,3 +28,14 @@ Successful Jenkins build
 
 Deployed app, Version 2
 ![Deployed app showing Version 2](app.png)
+
+## Kubernetes
+Runs 3 replicas on a local kind cluster, with a readiness probe.
+
+    kind create cluster --name devops
+    docker build -t myapp:k8s .
+    kind load docker-image myapp:k8s --name devops
+    kubectl apply -f k8s/deployment.yaml
+    kubectl port-forward deployment/myapp 5051:8000
+
+Tested: scaling, self-healing, rolling update, rollback and a failing release.
